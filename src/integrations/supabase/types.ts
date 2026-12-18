@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.4"
+    PostgrestVersion: "17.1"
   }
   public: {
     Tables: {
@@ -22,6 +22,7 @@ export type Database = {
           rating: number
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -51,24 +52,25 @@ export type Database = {
           created_at: string
           id: string
           profile_id: string | null
-          recommendations: Json
-          roadmap: Json
+          recommendations: NonNullable<Json>
+          roadmap: NonNullable<Json>
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
           profile_id?: string | null
-          recommendations?: Json
-          roadmap?: Json
+          recommendations?: NonNullable<Json>
+          roadmap?: NonNullable<Json>
           user_id?: string | null
         }
         Update: {
           created_at?: string
           id?: string
           profile_id?: string | null
-          recommendations?: Json
-          roadmap?: Json
+          recommendations?: NonNullable<Json>
+          roadmap?: NonNullable<Json>
           user_id?: string | null
         }
         Relationships: [
@@ -97,6 +99,7 @@ export type Database = {
           user_id: string | null
           username: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           easy_solved?: number
@@ -149,9 +152,10 @@ export type Database = {
           points: number | null
           sample_input: string | null
           sample_output: string | null
-          test_cases: Json
+          test_cases: NonNullable<Json>
           title: string
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           company_tags?: string[] | null
@@ -163,7 +167,7 @@ export type Database = {
           points?: number | null
           sample_input?: string | null
           sample_output?: string | null
-          test_cases?: Json
+          test_cases?: NonNullable<Json>
           title: string
         }
         Update: {
@@ -177,7 +181,7 @@ export type Database = {
           points?: number | null
           sample_input?: string | null
           sample_output?: string | null
-          test_cases?: Json
+          test_cases?: NonNullable<Json>
           title?: string
         }
         Relationships: []
@@ -196,6 +200,7 @@ export type Database = {
           score: number | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_feedback?: string | null
           code: string
@@ -251,6 +256,7 @@ export type Database = {
           speaking_speed: number | null
           transcript: string | null
         }
+        ComputedFields: never
         Insert: {
           clarity_score?: number | null
           confidence_score?: number | null
@@ -285,39 +291,40 @@ export type Database = {
       }
       mock_interviews: {
         Row: {
-          answers: Json
+          answers: NonNullable<Json>
           category: string
           created_at: string
-          feedback: Json
+          feedback: NonNullable<Json>
           id: string
           overall_score: number | null
           profile_id: string | null
-          questions: Json
-          scores: Json
+          questions: NonNullable<Json>
+          scores: NonNullable<Json>
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
-          answers?: Json
+          answers?: NonNullable<Json>
           category?: string
           created_at?: string
-          feedback?: Json
+          feedback?: NonNullable<Json>
           id?: string
           overall_score?: number | null
           profile_id?: string | null
-          questions?: Json
-          scores?: Json
+          questions?: NonNullable<Json>
+          scores?: NonNullable<Json>
           user_id?: string | null
         }
         Update: {
-          answers?: Json
+          answers?: NonNullable<Json>
           category?: string
           created_at?: string
-          feedback?: Json
+          feedback?: NonNullable<Json>
           id?: string
           overall_score?: number | null
           profile_id?: string | null
-          questions?: Json
-          scores?: Json
+          questions?: NonNullable<Json>
+          scores?: NonNullable<Json>
           user_id?: string | null
         }
         Relationships: [
@@ -339,6 +346,7 @@ export type Database = {
           score: number
           total_questions: number
         }
+        ComputedFields: never
         Insert: {
           category: string
           created_at?: string
@@ -386,6 +394,7 @@ export type Database = {
           user_id: string | null
           work_experience: string[] | null
         }
+        ComputedFields: never
         Insert: {
           certifications?: string[] | null
           created_at?: string
@@ -454,6 +463,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           aptitude_score: number
           avatar_url?: string | null
